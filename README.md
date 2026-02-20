@@ -381,19 +381,6 @@ The app creates calendar events **without attendees** to prevent emails. If emai
 2. Check Exchange resource mailbox settings
 3. Consider PowerShell: `Set-CalendarProcessing -Identity "desk@domain.com" -AutomateProcessing AutoAccept`
 
-## Contributing
 
-1. Create a feature branch from `staging`
-2. Make changes and test in staging environment
-3. Submit a pull request to `staging`
-4. After testing, merge `staging` → `main` for production
-
-**Important**: Never push directly to `main` unless explicitly requested.
-
-## License
-
-[Add your license information here]
-
-## Support
 
 For issues or questions, contact [your support contact or team].
