@@ -1,0 +1,140 @@
+.snug-desk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  min-width: 300px;
+  max-width: 400px;
+}
+
+.snug-desk__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 300px;
+}
+
+/* Main circular table */
+.snug-desk__table {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.snug-desk__circle {
+  width: 100%;
+  height: 100%;
+  background: #3a3d5c;
+  border: 2px solid #5b61d6;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Three chairs positioned at 120-degree intervals */
+/* Circle radius = 100px, chair offset = 40px (to avoid overlap) */
+/* Total distance from center = 140px */
+.snug-desk__chair {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  /* Center the chair on the circle's edge */
+  top: 50%;
+  left: 50%;
+  margin-top: -25px;
+  margin-left: -25px;
+}
+
+/* Chair 1: Top (90 degrees from right, or -90° in standard math) */
+/* x = 0, y = -140px */
+.snug-desk__chair--1 {
+  transform: translateY(-140px);
+}
+
+/* Chair 2: Bottom-right (30 degrees from right, or 330° in standard math) */
+/* x = 140 * cos(30°) = 140 * 0.866 = 121.2px */
+/* y = 140 * sin(30°) = 140 * 0.5 = 70px (positive = down in screen coords) */
+.snug-desk__chair--2 {
+  transform: translate(121.2px, 70px);
+}
+
+/* Chair 3: Bottom-left (150 degrees from right, or 210° in standard math) */
+/* x = 140 * cos(150°) = 140 * -0.866 = -121.2px */
+/* y = 140 * sin(150°) = 140 * 0.5 = 70px (positive = down in screen coords) */
+.snug-desk__chair--3 {
+  transform: translate(-121.2px, 70px);
+}
+
+.snug-desk__chair-empty {
+  width: 40px;
+  height: 40px;
+  border: 2px dashed rgba(140, 150, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(42, 45, 71, 0.5);
+}
+
+/* Booked state - use darker red color scheme */
+.snug-desk--booked .snug-desk__circle {
+  background: #3a1a24;
+  border-color: #f19ab2;
+}
+
+/* Attendees in the center of the table */
+.snug-desk__attendees {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  overflow-y: auto;
+}
+
+.snug-desk__attendee-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffe9ed;
+  text-align: center;
+  padding: 4px 8px;
+  background: rgba(197, 61, 95, 0.3);
+  border-radius: 4px;
+  width: 80%;
+  max-width: 150px;
+  word-break: break-word;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .snug-desk {
+    min-width: 250px;
+    max-width: 300px;
+  }
+  
+  .snug-desk__table {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .snug-desk__chair {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .snug-desk__chair-empty {
+    width: 35px;
+    height: 35px;
+  }
+}
+

@@ -1,0 +1,197 @@
+.user-picker {
+  position: relative;
+  width: 100%;
+}
+
+.user-picker__input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.user-picker__input {
+  width: 100%;
+  padding: 0.75rem;
+  padding-right: 2.5rem;
+  background: #2a2d3a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.user-picker__input-wrapper:has(.user-picker__remove) .user-picker__input {
+  padding-right: 2.75rem;
+}
+
+.user-picker__input-wrapper:has(.user-picker__availability):not(:has(.user-picker__remove)) .user-picker__input {
+  padding-right: 5rem;
+}
+
+.user-picker__input-wrapper:has(.user-picker__availability):has(.user-picker__remove) .user-picker__input {
+  padding-right: 6.5rem;
+}
+
+.user-picker__input:focus {
+  outline: none;
+  border-color: #6264A7;
+}
+
+.user-picker__clear {
+  position: absolute;
+  right: 2.5rem;
+  background: #c53d5f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.user-picker__clear:hover {
+  background: #a8324f;
+}
+
+.user-picker__remove {
+  position: absolute;
+  right: 0.25rem;
+  background: #c53d5f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.user-picker__remove:hover {
+  background: #a8324f;
+}
+
+.user-picker__availability {
+  position: absolute;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  pointer-events: none;
+  color: #4ade80;
+  background-color: rgba(74, 222, 128, 0.1);
+}
+
+/* When remove button is present, position availability to its left */
+/* Remove button: right: 0.25rem (4px), width: 32px, so left edge at 36px */
+/* Position availability right edge to the left of remove button with gap */
+/* Availability right edge should be at: 36px (remove button left) + 8px gap = 44px = 2.75rem */
+/* But we need to account for the availability indicator's width, so position its right edge further left */
+.user-picker__input-wrapper:has(.user-picker__remove) .user-picker__availability {
+  right: calc(0.25rem + 32px + 8px);
+}
+
+/* When no remove button, position availability at the right edge */
+.user-picker__input-wrapper:not(:has(.user-picker__remove)) .user-picker__availability {
+  right: 0.5rem;
+}
+
+.user-picker__availability[data-status="busy"] {
+  color: #f87171;
+  background-color: rgba(248, 113, 113, 0.1);
+}
+
+.user-picker__availability[data-status="checking"] {
+  color: #94a3b8;
+  background-color: rgba(148, 163, 184, 0.1);
+}
+
+.user-picker__spinner {
+  position: absolute;
+  right: 0.75rem;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-picker__spinner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6264A7;
+  animation: user-picker-spin 1s linear infinite;
+}
+
+@keyframes user-picker-spin {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.user-picker__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  background: #2a2d3a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.user-picker__dropdown--empty {
+  padding: 1rem;
+  text-align: center;
+  color: #999;
+}
+
+.user-picker__option {
+  padding: 0.75rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 0.2s;
+}
+
+.user-picker__option:hover {
+  background: rgba(98, 100, 167, 0.2);
+}
+
+.user-picker__option:last-child {
+  border-bottom: none;
+}
+
+.user-picker__option-name {
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.user-picker__option-email {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.user-picker__no-results {
+  color: #999;
+  padding: 0.5rem;
+}
+

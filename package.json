@@ -1,0 +1,28 @@
+{
+  "name": "teams-desk-booking",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "manifest:prod": "node scripts/build-manifest.js production",
+    "manifest:staging": "node scripts/build-manifest.js staging"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.10.2",
+    "@azure/msal-browser": "^4.12.0",
+    "@azure/msal-react": "^3.0.12",
+    "@fluentui/react-components": "^9.23.0",
+    "@fluentui/react-datepicker-compat": "^0.6.7",
+    "@microsoft/mgt": "^4.4.0",
+    "@microsoft/mgt-react": "^4.4.0",
+    "@microsoft/teams-js": "^2.38.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "vite": "^4.4.0"
+  }
+}

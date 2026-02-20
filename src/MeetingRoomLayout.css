@@ -1,0 +1,236 @@
+.meeting-room-layout {
+  padding: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Reduce layout padding at smaller breakpoints */
+@media (max-width: 834px) {
+  .meeting-room-layout {
+    padding: 20px 10px 20px 10px; /* Reduce left/right padding */
+  }
+}
+
+@media (max-width: 730px) {
+  .meeting-room-layout {
+    padding: 20px 10px 20px 5px; /* Massively reduce left padding */
+  }
+  
+  .meeting-room-content {
+    gap: 6px; /* Reduce gap even more */
+  }
+}
+
+.meeting-room-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.meeting-room-content {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Reduce gap between desk and time slots as viewport shrinks */
+@media (max-width: 911px) {
+  .meeting-room-content {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 832px) {
+  .meeting-room-content {
+    gap: 8px;
+  }
+}
+
+.meeting-room-desk-container {
+  flex-shrink: 0;
+}
+
+/* Allow desk container to shrink significantly at smaller breakpoints */
+@media (max-width: 834px) {
+  .meeting-room-desk-container {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 400px; /* Constrain the container width */
+  }
+}
+
+/* Hide desk at 610px and below */
+@media (max-width: 610px) {
+  .meeting-room-desk-container {
+    display: none;
+  }
+}
+
+.meeting-room-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 8px 0;
+}
+
+.meeting-room-email {
+  font-size: 14px;
+  color: #a0a0c0;
+  font-family: monospace;
+}
+
+.time-slots-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.time-slot {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #2a2d47;
+  border: 1px solid rgba(140, 150, 255, 0.15);
+  transition: background-color 0.2s;
+  box-sizing: border-box;
+}
+
+.time-slot--free {
+  background: #2a2d47;
+  min-height: 60px;
+  padding: 14px 16px;
+}
+
+.time-slot--past {
+  opacity: 0.5;
+  filter: grayscale(0.3);
+}
+
+.time-slot--booked {
+  background: #3a1a24;
+  min-height: 70px;
+  padding: 16px;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  border-left: 1px solid #f19ab2;
+  border-right: 1px solid #f19ab2;
+}
+
+.time-slot--group-start {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border-top: 1px solid #f19ab2;
+  margin-top: 8px;
+}
+
+/* Remove gap between consecutive booked slots */
+/* Remove gap for booked slots that follow another booked slot */
+.time-slot--booked + .time-slot--booked {
+  margin-top: -8px;
+}
+
+.time-slot--group-middle {
+  border-top: none;
+  border-bottom: none;
+  margin-top: -1px;
+  margin-bottom: 0;
+}
+
+.time-slot--group-end {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  border-bottom: 1px solid #f19ab2;
+  margin-bottom: 8px;
+}
+
+.time-slot__time {
+  min-width: 100px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #e8e8ff;
+  margin-right: 16px;
+}
+
+.time-slot__content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+}
+
+.time-slot__book-btn {
+  appearance: none;
+  border: 1px solid rgba(140, 150, 255, 0.4);
+  background: #5b61d6;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  margin: 0;
+}
+
+.time-slot__book-btn:hover:not(:disabled) {
+  background: #6b71e6;
+  border-color: rgba(140, 150, 255, 0.6);
+}
+
+.time-slot__book-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.time-slot__booked {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  gap: 12px;
+}
+
+.time-slot__booking-info {
+  flex: 1;
+  text-align: right;
+  min-width: 0;
+}
+
+.time-slot__booking-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffe9ed;
+  margin-bottom: 4px;
+}
+
+.time-slot__booking-range {
+  font-size: 13px;
+  color: #ffd0db;
+}
+
+.time-slot__cancel-btn,
+.time-slot__decline-btn {
+  appearance: none;
+  border: 1px solid #c53d5f;
+  background: #c53d5f;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  margin: 0;
+}
+
+.time-slot__cancel-btn:hover {
+  background: #b8364f;
+  border-color: #b8364f;
+}
+

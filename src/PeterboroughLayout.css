@@ -1,0 +1,441 @@
+/* Peterborough grid (Teams dark look) */
+.pboro-wrap {
+  /* ===== Master scale ===== */
+  --scale: 1;
+  --font-scale: 1;
+
+  /* ===== Base tokens ===== */
+  --gap-cell-base: 7px;          /* within-bank spacing base */
+  --vbank-gap-base: 22px;         /* vertical bank gap above 06-10 and 27-34 */
+  /* NOTE: horizontal bank gap is now track-based in JS (BANK_GAP_TRACKS), not pixels */
+  --desk-row-h-base: 130px;       /* card row height base */
+  --desk-min-w-base: 200px;       /* minimum readable card width base */
+  --desk-width-scale: 0.505;        /* approx. 50.5% of original desk width */
+  --radius-lg-base: 14px;         /* card radius base */
+  --btn-radius-base: 10px;        /* button radius base */
+  --btn-pad-v-base: 8px;          /* button padding base (vertical) */
+  --btn-pad-h-base: 14px;         /* button padding base (horizontal) */
+  --font-title-base: 15px;        /* title font base */
+  --font-meta-base: 16px;         /* availability font base */
+  --font-button-base: 13px;       /* button font base */
+  --title-meta-gap-base: 6px;     /* gap between title and availability */
+  --font-button-scale: 1;
+
+  /* ===== Scaled tokens ===== */
+  --gap-cell: calc(var(--gap-cell-base) * var(--scale));
+  --vbank-gap: calc(var(--vbank-gap-base) * var(--scale));
+  --desk-row-h: calc(var(--desk-row-h-base) * var(--scale));
+  --desk-min-w: calc(var(--desk-min-w-base) * var(--scale) * var(--desk-width-scale));
+  --radius-lg: calc(var(--radius-lg-base) * var(--scale));
+  --btn-radius: calc(var(--btn-radius-base) * var(--scale));
+  --btn-pad-v: calc(var(--btn-pad-v-base) * var(--scale));
+  --btn-pad-h: calc(var(--btn-pad-h-base) * var(--scale));
+  --font-title:  calc(var(--font-title-base)  * var(--scale) * var(--font-scale));
+  --font-meta:   calc(var(--font-meta-base)   * var(--scale) * var(--font-scale));
+  --font-button: calc(var(--font-button-base) * var(--scale) * var(--font-button-scale));
+  --title-meta-gap: calc(var(--title-meta-gap-base) * var(--scale));
+
+  /* Each grid TRACK has a pixel floor so a 4-track desk area >= --desk-min-w */
+  --track-min: calc(var(--desk-min-w) / 4);
+
+  display: grid;
+  grid-auto-columns: minmax(var(--track-min), 1fr);
+  grid-template-rows: repeat(2, var(--desk-row-h)) var(--vbank-gap);
+  gap: var(--gap-cell);                 /* within-bank row/col gap */
+  align-content: start;
+  padding-bottom: calc(16px * var(--scale));
+  grid-auto-rows: var(--desk-row-h);
+  color: #fff;
+  /* Edge-to-edge layout */
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+
+  container-type: inline-size;
+  
+  /* Debug border removed to avoid false breakpoint visuals */
+  /* border: 2px solid yellow !important; */
+}
+
+/* ================= Simplified responsive ranges (no overlaps) ================= */
+
+/* ================= High resolution (1401px+) ================= */
+@media (min-width: 1401px) {
+  .pboro-wrap {
+    /* Apply user's improved spacing for high logical pixel widths */
+    --vbank-gap: calc(var(--vbank-gap-base) * var(--scale) * 1);
+    column-gap: 5px !important;
+    row-gap: 5px !important;
+    /* Scale down minimum desk width for better space utilization at high resolution */
+    --desk-min-w-base: calc(200px * 0.8);
+    /* Recalculate track minimum with scaled desk min width */
+    --track-min: calc(var(--desk-min-w) / 4);
+  }
+}
+
+
+
+/* ================= CSS-only mid layout (800px-1400px) ================= */
+@media (min-width: 800px) and (max-width: 1400px) {
+  .pboro-wrap {
+    /* Use same approach as high-res: no fixed grid template, let content size naturally */
+    grid-template-columns: none !important; /* CRITICAL: Remove fixed grid template */
+    grid-template-rows: repeat(8, auto);
+    
+    /* Use same small gaps as high-res */
+    column-gap: 5px !important;
+    row-gap: 8px !important; /* Make row gaps bigger as requested */
+    
+    /* Set uniform minimum width for all desks (same as standing desk requirement) */
+    --desk-min-w-base: calc(200px * 0.8); /* Same as high-res standing desk minimum */
+    /* Recalculate track minimum with scaled desk min width */
+    --track-min: calc(var(--desk-min-w) / 4);
+    
+    /* Edge-to-edge layout - no max-width constraints */
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    
+    /* Force the grid to expand to fill available space */
+    justify-content: stretch;
+    align-content: start;
+    
+  }
+  
+  /* JavaScript controls mid layout placement; CSS defines the container only */
+  
+  /* Use CSS column-gap for consistent spacing instead of individual margins */
+}
+
+/* ================= Single column mobile layout (max-width: 400px) ================= */
+@media (max-width: 400px) {
+  .pboro-wrap {
+    /* Single column mobile layout - no grid, use flexbox */
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 16px !important; /* Use uniform padding since parent provides right padding */
+    width: 100% !important; /* Use full width */
+    margin: 0 !important; /* No centering, use full width */
+    max-width: 100% !important; /* Full width */
+    /* Remove all grid properties */
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+  }
+  
+  /* All desk cards in mobile are full width */
+  .pboro-wrap > .desk-card,
+  .pboro-wrap > .standing-circle {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 140px !important; /* Increased from 80px to accommodate all content */
+    /* Remove all grid positioning */
+    grid-column: unset !important;
+    grid-row: unset !important;
+  }
+  
+  /* Standing desk stays circular but much bigger */
+  .pboro-wrap > .standing-circle {
+    border-radius: 50% !important;
+    aspect-ratio: 1 !important;
+    max-width: 500px !important; /* Much bigger - was 300px */
+    align-self: center !important;
+  }
+}
+
+/* ================= Double column mobile layout (401px-799px) ================= */
+@media (min-width: 401px) and (max-width: 799px) {
+  .pboro-wrap {
+    /* Two column mobile layout - use CSS grid */
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    padding: 16px !important; /* Use uniform padding since parent provides right padding */
+    width: 100% !important; /* Use full width */
+    margin: 0 !important; /* No centering, use full width */
+    max-width: 100% !important; /* Full width */
+    /* Remove all other grid properties */
+    grid-template-rows: none !important;
+    grid-auto-columns: unset !important;
+    grid-auto-rows: unset !important;
+  }
+  
+  /* All desk cards in double column mobile are equal width */
+  .pboro-wrap > .desk-card,
+  .pboro-wrap > .standing-circle {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 140px !important; /* Increased from 80px to accommodate all content */
+    /* Remove all grid positioning */
+    grid-column: unset !important;
+    grid-row: unset !important;
+  }
+  
+  /* Standing desk stays circular but much bigger and spans both columns */
+  .pboro-wrap > .standing-circle {
+    border-radius: 50% !important;
+    aspect-ratio: 1 !important;
+    max-width: 400px !important; /* Much bigger - was 200px */
+    align-self: center !important;
+    grid-column: 1 / -1 !important; /* Span both columns */
+  }
+}
+
+/* Card styles */
+.pboro-desk {
+  position: relative;  /* for absolute meta positioning */
+}
+
+.pboro-desk .pboro-meta {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0;
+}
+
+.pboro-desk.is-booked .pboro-meta {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Desk card - exact fit to its grid area */
+.desk-card {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: var(--desk-min-w);
+  background: rgba(12, 18, 32, 0.9);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  padding: calc(12px * var(--scale));
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--scale));
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.desk-card__title {
+  font-weight: 700;
+  font-size: var(--font-title);
+  color: #fff;
+  margin-bottom: auto;
+}
+
+.desk-card__meta {
+  margin: auto 0;
+  opacity: 0.85;
+  font-size: var(--font-meta);
+  color: #dfe6ff;
+  text-align: center;
+  /* Allow multi-line text like desk names */
+  white-space: normal;
+  line-height: 1.3;
+  /* Remove line-clamp to prevent text cutoff */
+  display: block;
+}
+
+.desk-card__btn {
+  width: 100%;
+  align-self: stretch;
+  margin-top: auto;
+  padding: var(--btn-pad-v) var(--btn-pad-h);
+  border-radius: var(--btn-radius);
+  border: 0;
+  background: #6264A7;
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--font-button);
+  text-align: center;
+  cursor: pointer;
+}
+.desk-card__btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.desk-card--placeholder {
+  background: rgba(12, 18, 32, 0.4);
+  border-color: rgba(255,255,255,0.04);
+}
+.desk-card--placeholder .desk-card__meta {
+  color: rgba(223, 230, 255, 0.5);
+}
+.desk-card--placeholder .desk-card__btn {
+  display: none;
+}
+
+.desk-card--booked {
+  background: #3a1a24;
+  border-color: #f19ab2;
+  padding-top: calc(10px * var(--scale));
+  padding-bottom: calc(16px * var(--scale));
+}
+.desk-card--booked .desk-card__title {
+  color: #ffe9ed;
+  margin-bottom: 0;
+}
+.desk-card--booked .desk-card__meta {
+  color: #ffd0db;
+  font-size: calc(var(--font-meta) * 0.95); /* Slightly smaller font for better fit */
+  font-weight: 500;
+  margin: auto 0;
+  text-align: center;
+  /* Use full available width for better text wrapping */
+  width: 100%;
+  padding: 0; /* Remove all padding to use full width */
+  box-sizing: border-box;
+  /* Ensure proper line height for readability */
+  line-height: 1.2; /* Tighter line height to fit better */
+}
+.desk-card--booked .desk-card__btn {
+  display: none;
+}
+
+/* Own booking: center name between title and cancel button */
+.desk-card--own-booking {
+  padding-top: calc(12px * var(--scale));
+  padding-bottom: calc(12px * var(--scale));
+}
+.desk-card--own-booking .desk-card__meta {
+  margin: auto 0; /* Center between title and button, like Available desks */
+}
+.desk-card--own-booking .desk-card__btn--cancel {
+  display: block;
+  background: #c53d5f;
+  color: #fff;
+  margin-top: auto;
+}
+.desk-card--own-booking .desk-card__btn--cancel:hover {
+  background: #b8364f;
+}
+
+/* Greyed out desks when standing desks filter is active */
+.desk-card--greyed-out {
+  opacity: 0.3;
+  pointer-events: none;
+  background: rgba(12, 18, 32, 0.3) !important;
+  border-color: rgba(255,255,255,0.05) !important;
+}
+
+.desk-card--greyed-out .desk-card__title {
+  color: #666 !important;
+}
+
+.desk-card--greyed-out .desk-card__meta {
+  color: #666 !important;
+}
+
+.desk-card--greyed-out .desk-card__btn {
+  display: none !important;
+}
+
+/* Dynamic font size reduction for very long names */
+.desk-card__meta.long-name {
+  font-size: calc(var(--font-meta) * 0.875); /* Reduce to 87.5% of normal size */
+}
+
+.desk-card__meta.very-long-name {
+  font-size: calc(var(--font-meta) * 0.75); /* Further reduce to 75% of normal size */
+}
+
+/* Standing desk - height locked to its 2-row area; aspect ratio keeps it circular */
+.standing-circle {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  background: #3b82f6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  justify-self: center;
+  align-self: start;
+  color: #fff;
+  margin-top: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  transition: background 0.2s ease, border-color 0.2s ease;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.standing-circle--placeholder {
+  opacity: 0.85;
+}
+
+.standing-circle--booked {
+  background: #3a1a24;
+  border: 2px solid #f19ab2;
+}
+.standing-circle--booked .standing-circle__title {
+  color: #ffe9ed;
+}
+.standing-circle--booked .standing-circle__meta {
+  color: #ffd0db;
+  margin: auto 0; /* Center between title and button */
+}
+/* Only hide Book button for single-person desks when booked
+   For capacity-based resources, JavaScript controls button visibility based on isFull */
+.standing-circle--booked .standing-circle__btn:not(.standing-circle__btn--cancel) {
+  display: none;
+}
+/* But allow Book button to show for capacity-based resources (handled by JS) */
+.standing-circle--booked .standing-circle__btn[data-allow-multiple] {
+  display: block;
+}
+.standing-circle--own-booking .standing-circle__meta {
+  margin: auto 0; /* Center between title and cancel button */
+}
+.standing-circle--own-booking .standing-circle__btn--cancel {
+  display: block;
+  background: #c53d5f;
+  color: #fff;
+  margin-top: auto;
+  /* Same size and position as regular Book button */
+  padding: var(--btn-pad-v) var(--btn-pad-h);
+  width: 80%;
+  max-width: 120px;
+  text-align: center;
+}
+.standing-circle--own-booking .standing-circle__btn--cancel:hover {
+  background: #b8364f;
+}
+
+.standing-circle__title {
+  font-weight: 500;
+  font-size: var(--font-title);
+  margin-bottom: auto;
+}
+
+.standing-circle__meta {
+  margin: auto 0;
+  opacity: 0.85;
+  font-size: calc(var(--font-meta) * 0.95);
+  text-align: center;
+}
+.standing-circle__meta--list {
+  white-space: pre-line;
+  line-height: 1.4;
+}
+
+.standing-circle__btn {
+  margin-top: auto;
+  padding: var(--btn-pad-v) var(--btn-pad-h);
+  border-radius: var(--btn-radius);
+  border: 0;
+  background: #6264A7;
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--font-button);
+  text-align: center;
+  cursor: pointer;
+  width: 80%;
+  max-width: 120px;
+}
+.standing-circle__btn:focus-visible { outline: 2px solid rgba(255,255,255,0.85); outline-offset: 2px; }
+
+

@@ -1,0 +1,13 @@
+{
+  "name": "teamsdeskbooking-api",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "@azure/identity": "^3.2.0",
+    "@microsoft/microsoft-graph-client": "^3.0.3",
+    "isomorphic-fetch": "^3.0.0",
+    "@azure/msal-node": "^2.13.1",
+    "node-fetch": "^2.6.7",
+    "axios": "^1.7.2"
+  }
+}

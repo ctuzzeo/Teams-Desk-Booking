@@ -1,0 +1,215 @@
+.board-room-desk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  min-width: 300px;
+  max-width: 400px;
+}
+
+.board-room-desk__container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 500px;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Semi-circle ends */
+.board-room-desk__end {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  width: 100%;
+}
+
+.board-room-desk__end--top {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.board-room-desk__semicircle {
+  width: 200px;
+  height: 100px;
+  background: #3a3d5c;
+  border: 2px solid #5b61d6;
+  z-index: 1;
+}
+
+.board-room-desk__semicircle--top {
+  border-bottom: none;
+  border-radius: 200px 200px 0 0;
+}
+
+.board-room-desk__semicircle--bottom {
+  border-top: none;
+  border-radius: 0 0 200px 200px;
+}
+
+/* Main rectangular section */
+.board-room-desk__middle {
+  position: relative;
+  width: 200px;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.board-room-desk__rectangle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #3a3d5c;
+  border-left: 2px solid #5b61d6;
+  border-right: 2px solid #5b61d6;
+  z-index: 1;
+}
+
+/* Side chairs container */
+.board-room-desk__side {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 60px;
+  height: 100%;
+  z-index: 3;
+  align-items: center;
+}
+
+.board-room-desk__side--left {
+  left: -70px;
+}
+
+.board-room-desk__side--right {
+  right: -70px;
+}
+
+/* Individual chairs */
+.board-room-desk__chair {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.board-room-desk__chair--end {
+  position: absolute;
+  z-index: 4;
+}
+
+.board-room-desk__end--top .board-room-desk__chair--end {
+  top: -50px;
+}
+
+.board-room-desk__end--bottom .board-room-desk__chair--end {
+  bottom: -50px;
+}
+
+.board-room-desk__chair-empty {
+  width: 40px;
+  height: 40px;
+  border: 2px dashed rgba(140, 150, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(42, 45, 71, 0.5);
+}
+
+/* Booked state - use darker red color scheme */
+.board-room-desk--booked .board-room-desk__semicircle,
+.board-room-desk--booked .board-room-desk__rectangle {
+  background: #3a1a24;
+  border-color: #f19ab2;
+}
+
+/* Attendees column in the middle of the table */
+.board-room-desk__attendees-column {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 20px 10px;
+  z-index: 2;
+  overflow-y: auto;
+}
+
+.board-room-desk__attendee-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffe9ed;
+  text-align: center;
+  padding: 4px 8px;
+  background: rgba(197, 61, 95, 0.3);
+  border-radius: 4px;
+  width: 100%;
+  max-width: 160px;
+  word-break: break-word;
+}
+
+/* Responsive adjustments - maintain design down to 610px */
+/* Scale down proportionally to maintain the same visual design */
+@media (max-width: 837px) {
+  .board-room-desk {
+    min-width: 250px;
+    max-width: 300px;
+    padding: 15px;
+  }
+  
+  /* Scale table down by ~10% (200px -> 180px) */
+  .board-room-desk__semicircle {
+    width: 180px;
+    height: 90px;
+  }
+  
+  .board-room-desk__middle {
+    width: 180px;
+    min-height: 280px;
+  }
+  
+  /* Adjust side chair positions proportionally */
+  /* Original: -70px, scaled: -63px (90% of 70px) */
+  .board-room-desk__side--left {
+    left: -63px;
+  }
+  
+  .board-room-desk__side--right {
+    right: -63px;
+  }
+  
+  /* Slightly smaller chairs but maintain proportions */
+  .board-room-desk__chair {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .board-room-desk__chair-empty {
+    width: 35px;
+    height: 35px;
+  }
+  
+  /* Adjust end chair positions */
+  .board-room-desk__end--top .board-room-desk__chair--end {
+    top: -45px;
+  }
+  
+  .board-room-desk__end--bottom .board-room-desk__chair--end {
+    bottom: -45px;
+  }
+}
+
+@media (max-width: 610px) {
+  /* Desk will be hidden via MeetingRoomLayout.css */
+}
+

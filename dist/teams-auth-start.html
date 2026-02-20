@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teams Auth Start</title>
+    <script src="https://res.cdn.office.net/teams-js/2.0.0/js/MicrosoftTeams.min.js"></script>
+    <style>body{background:#1b1e2e;color:#fff;font-family:Segoe UI,Arial,sans-serif;padding:16px}</style>
+  </head>
+  <body>
+    <div>Authenticating…</div>
+    <script>
+      (async function(){
+        try {
+          await microsoftTeams.app.initialize();
+          // Try to get token from inside popup to trigger any consent path
+          microsoftTeams.authentication.getAuthToken({
+            successCallback: function(token){
+              microsoftTeams.authentication.notifySuccess(token);
+            },
+            failureCallback: function(reason){
+              microsoftTeams.authentication.notifyFailure(typeof reason === 'string' ? reason : JSON.stringify(reason || {reason:'unknown'}));
+            }
+          });
+        } catch (e) {
+          microsoftTeams.authentication.notifyFailure(e && e.message ? e.message : String(e));
+        }
+      })();
+    </script>
+  </body>
+  </html>
+
+

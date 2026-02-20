@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teams Auth End</title>
+    <script src="https://res.cdn.office.net/teams-js/2.0.0/js/MicrosoftTeams.min.js"></script>
+    <style>body{background:#1b1e2e;color:#fff;font-family:Segoe UI,Arial,sans-serif;padding:16px}</style>
+  </head>
+  <body>
+    <div>Completing sign-in…</div>
+    <script>
+      (async function(){
+        try {
+          await microsoftTeams.app.initialize();
+          // This page is only used to complete the auth flow; nothing else required.
+          microsoftTeams.authentication.notifySuccess('done');
+        } catch (e) {
+          microsoftTeams.authentication.notifyFailure(e && e.message ? e.message : String(e));
+        }
+      })();
+    </script>
+  </body>
+  </html>
+
+

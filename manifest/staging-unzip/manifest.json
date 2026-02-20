@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.13/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.13",
+  "version": "1.0.6",
+  "id": "086eb4be-4f5a-4346-adf9-a371a79506bc",
+  "packageName": "com.akixi.teamsdeskbooking.staging",
+  "developer": {
+    "name": "Akixi",
+    "websiteUrl": "https://blue-field-082fa2903.3.azurestaticapps.net",
+    "privacyUrl": "https://blue-field-082fa2903.3.azurestaticapps.net/privacy",
+    "termsOfUseUrl": "https://blue-field-082fa2903.3.azurestaticapps.net/terms"
+  },
+  "name": {
+    "short": "Desk Booking (Staging)",
+    "full": "Akixi Teams Desk Booking"
+  },
+  "description": {
+    "short": "Desk booking for Microsoft Places.",
+    "full": "A Teams sidebar app for booking desks in Akixi offices via Microsoft Places."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#6264A7",
+  "staticTabs": [
+    {
+      "entityId": "deskBooking",
+      "name": "Desk Booking",
+      "contentUrl": "https://blue-field-082fa2903.3.azurestaticapps.net",
+      "scopes": [
+        "personal"
+      ]
+    }
+  ],
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ],
+  "validDomains": [
+    "blue-field-082fa2903.3.azurestaticapps.net"
+  ],
+  "webApplicationInfo": {
+    "id": "6bb14c2a-2b70-47bb-95fc-7df2b8e1fcc2",
+    "resource": "api://happy-river-07a308303.6.azurestaticapps.net/6bb14c2a-2b70-47bb-95fc-7df2b8e1fcc2"
+  }
+}
